@@ -1,20 +1,41 @@
-[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=cyclone-github&repo=metamask_pwn&theme=gruvbox)](https://github.com/cyclone-github/metamask_pwn/)
+[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=cyclone-github&repo=metamask_pwn&theme=gruvbox)](https://github.com/cyclone-github/metamask_pwn/)
 
 [![GitHub issues](https://img.shields.io/github/issues/cyclone-github/metamask_pwn.svg)](https://github.com/cyclone-github/metamask_pwn/issues)
 [![License](https://img.shields.io/github/license/cyclone-github/metamask_pwn.svg)](LICENSE)
 [![GitHub release](https://img.shields.io/github/release/cyclone-github/metamask_pwn.svg)](https://github.com/cyclone-github/metamask_pwn/releases)
+[![CI](https://github.com/cyclone-github/metamask_pwn/actions/workflows/deps-ci.yml/badge.svg?branch=main)](https://github.com/cyclone-github/metamask_pwn/actions/workflows/deps-ci.yml)
 
-# metamask_pwn
-Toolset to extract and decrypt metamask vaults (wallets)
-- Contact me at [https://forum.hashpwn.net/user/cyclone](https://forum.hashpwn.net/user/cyclone) if you need help recovering your Metamask wallet password or seed phrase
+# metamask_pwn - MetaMask Vault Extractor & Decryptor
 
-### Install metamask_extractor:
+Toolset written in Go to extract and decrypt MetaMask vaults (wallets).
+
+- Contact me at https://forum.hashpwn.net/user/cyclone if you need help recovering your MetaMask wallet password or seed phrase.
+
+
+## Installation
+
+MetaMask_pwn can be downloaded from GitHub or compiled from source code using Go.
+
+### Option 1: Download the latest release
+
+Download: https://github.com/cyclone-github/metamask_pwn/releases/latest
+
+### Option 2: Install the latest release using Go
+
+If you have Go installed, the following commands will automatically download, compile and install both tools using the latest versions available through Go.
+
+```bash
+go install -trimpath -ldflags="-s -w" github.com/cyclone-github/metamask_pwn/metamask_extractor@latest
+go install -trimpath -ldflags="-s -w" github.com/cyclone-github/metamask_pwn/metamask_decryptor@latest
 ```
-go install github.com/cyclone-github/metamask_pwn/metamask_extractor@main
-```
-### Install metamask_decryptor:
-```
-go install github.com/cyclone-github/metamask_pwn/metamask_decryptor@main
+
+### Option 3: Install the latest development version using Go
+
+If you want the newest features and improvements before they are officially released, use the following commands to download, compile and install both tools directly from the repository's main branch.
+
+```bash
+go install -trimpath -ldflags="-s -w" github.com/cyclone-github/metamask_pwn/metamask_extractor@main
+go install -trimpath -ldflags="-s -w" github.com/cyclone-github/metamask_pwn/metamask_decryptor@main
 ```
 
 # Metamask Vault Hash Extractor
@@ -116,14 +137,41 @@ Seed Phrase:    ''
 Vault Password: ''
 ```
 
+
 ### Compile from source:
-- If you want the latest features, compiling from source is the best option since the release version may run several revisions behind the source code.
-- This assumes you have Go and Git installed
-  - `git clone https://github.com/cyclone-github/metamask_pwn.git`  # clone repo
-  - `cd metamask_pwn/metamask_decryptor`                            # enter project directory
-  - `go mod init metamask_decryptor`                                # initialize Go module (skips if go.mod exists)
-  - `go mod tidy`                                                   # download dependencies
-  - `go build -ldflags="-s -w" .`                                   # compile binary in current directory
-  - `go install -ldflags="-s -w" .`                                 # compile binary and install to $GOPATH
-- Compile from source code how-to:
-  - [https://github.com/cyclone-github/scripts/blob/main/intro_to_go.txt](https://github.com/cyclone-github/scripts/blob/main/intro_to_go.txt)
+
+If you want the latest features and improvements, you can compile both tools directly from source code.
+
+Requirements:
+- Git
+- Go (see [metamask_extractor/go.mod](metamask_extractor/go.mod) and [metamask_decryptor/go.mod](metamask_decryptor/go.mod) for the minimum required Go version)
+
+Clone the repository:
+
+```bash
+git clone https://github.com/cyclone-github/metamask_pwn.git
+cd metamask_pwn
+```
+
+Compile metamask_extractor:
+
+```bash
+cd metamask_extractor
+go build -trimpath -ldflags="-s -w" .
+```
+
+Compile metamask_decryptor:
+
+```bash
+cd ../metamask_decryptor
+go build -trimpath -ldflags="-s -w" .
+```
+
+To compile and install either tool to your Go binary directory, run the following command from its respective source directory:
+
+```bash
+go install -trimpath -ldflags="-s -w" .
+```
+
+Compile from source code how-to:
+- https://github.com/cyclone-github/scripts/blob/main/intro_to_go.txt
